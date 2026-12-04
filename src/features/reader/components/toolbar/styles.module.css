@@ -1,0 +1,81 @@
+.pdfToolbar {
+  position: sticky;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  height: 8rem;
+}
+
+@media (max-width: 575px) {
+  .pdfToolbar {
+    height: 5rem;
+  }
+}
+
+.pdfToolbar:hover {
+  background: linear-gradient(
+    360deg,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.pdfToolbar:hover .pdfRelatedPapers,
+.pdfToolbar:hover .pdfPagination,
+.pdfToolbar:hover .pdfPreferences {
+  visibility: visible;
+}
+
+.pdfRelatedPapers,
+.pdfPagination,
+.pdfPreferences {
+  --button-corner-radius: 2px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 0.5rem;
+  visibility: hidden;
+
+  background: #fafafa;
+  border-radius: var(--button-corner-radius);
+}
+
+.pdfRelatedPapers {
+  order: 3;
+}
+
+@media (max-width: 575px) {
+  .pdfPagination > button,
+  .pdfPreferences > button {
+    width: 35px;
+    padding: 0.3rem;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+}
+
+.inputChangePageNumber.inputChangePageNumber {
+  width: 2.4rem;
+  height: 100%;
+  padding: 0;
+  text-align: right;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.inputChangePageNumber.inputChangePageNumber:hover,
+.inputChangePageNumber.inputChangePageNumber:focus {
+  border-color: var(--primary);
+  outline: 0;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}

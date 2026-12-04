@@ -1,0 +1,9 @@
+.icon {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon:not([fill]) {
+  fill: currentColor;
+}

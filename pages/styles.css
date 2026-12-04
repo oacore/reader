@@ -1,8 +1,0 @@
-/* stylelint-disable selector-max-id, selector-class-pattern */
-html,
-body,
-#__next {
-  --body-color: #000;
-
-  height: 100%;
-}

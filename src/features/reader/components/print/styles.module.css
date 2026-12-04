@@ -1,0 +1,7 @@
+.printContainer {
+  display: none;
+}
+
+.printActive {
+  color: var(--primary);
+}

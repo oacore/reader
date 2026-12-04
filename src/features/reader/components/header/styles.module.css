@@ -1,0 +1,27 @@
+/* The app bar of the old design system, with the reader's shadow */
+.appBar {
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  width: 100%;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25882),
+    0 4px 8px rgba(0, 0, 0, 0.12941);
+}
+
+.item {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.itemCenter {
+  justify-content: center;
+}
+
+.itemRight {
+  justify-content: flex-end;
+}

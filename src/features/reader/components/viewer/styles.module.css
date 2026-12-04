@@ -1,0 +1,70 @@
+.pdfMetadata {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem calc((100vw - 62rem) / 2);
+}
+
+.pdfMetadataNone {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  gap: 1.5rem;
+}
+
+.subHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subYear {
+  font-weight: 700;
+}
+
+.headerInfoTitle {
+  margin: 14px 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--black);
+}
+
+.subHeaderInfo {
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--black);
+}
+
+.headerInfoCaption {
+  width: max-content;
+  padding: 4px;
+  margin-bottom: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--white);
+  background: #b75400;
+  border-radius: 2px;
+}
+
+.headerInfoCaption a {
+  color: var(--white);
+}
+
+.headerInfoCaption a:hover {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.headerInfoCaption::first-letter {
+  text-transform: capitalize;
+}

@@ -1,8 +1,11 @@
 node_modules
 .idea
+.DS_Store
 dist
 build
 .next
+out
+*.tsbuildinfo
+next-env.d.ts
 .env
-public/static/design
-public/icons.svg
+.env.*

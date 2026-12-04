@@ -1,0 +1,4 @@
+/* Reader additions to PDF.js's own viewer styles (pdfjs-dist/web/pdf_viewer.css) */
+.pdfViewer .page:last-of-type {
+  margin-bottom: 15px;
+}
