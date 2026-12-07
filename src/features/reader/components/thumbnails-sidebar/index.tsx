@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useReaderStore } from '@stores/reader'
 
@@ -27,11 +28,15 @@ const restorePageNumber = (pageNumber: number) => {
 
 /** Page thumbnails, rendered with PDF.js when they scroll into view. */
 const ThumbnailsSidebar = () => {
-  const documentProxy = useReaderStore((state) => state.document.documentProxy)
-  const linkService = useReaderStore((state) => state.document.linkService)
-  const eventBus = useReaderStore((state) => state.document.eventBus)
-  const isVisible = useReaderStore((state) => state.ui.isThumbnailSidebarVisible)
-  const currentPageNumber = useReaderStore((state) => state.ui.currentPageNumber)
+  const { documentProxy, linkService, eventBus, isVisible, currentPageNumber } = useReaderStore(
+    useShallow((state) => ({
+      documentProxy: state.document.documentProxy,
+      linkService: state.document.linkService,
+      eventBus: state.document.eventBus,
+      isVisible: state.ui.isThumbnailSidebarVisible,
+      currentPageNumber: state.ui.currentPageNumber,
+    }))
+  )
 
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   const [pagesRotation, setPagesRotation] = useState(0)

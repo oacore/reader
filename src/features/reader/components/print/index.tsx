@@ -3,6 +3,7 @@
 import classNames from 'classnames'
 import { useEffect, useRef, useState } from 'react'
 import { useReactToPrint } from 'react-to-print'
+import { useShallow } from 'zustand/react/shallow'
 
 import Icon from '@components/Icon'
 import type { PDFDocumentProxy } from '@lib/pdfjs'
@@ -76,9 +77,13 @@ const getPagesOverview = async (documentProxy: PDFDocumentProxy, pagesRotation: 
 }
 
 const Print = ({ className }: { className?: string }) => {
-  const viewer = useReaderStore((state) => state.document.viewer)
-  const documentProxy = useReaderStore((state) => state.document.documentProxy)
-  const pagesLoaded = useReaderStore((state) => state.document.pagesLoaded)
+  const { viewer, documentProxy, pagesLoaded } = useReaderStore(
+    useShallow((state) => ({
+      viewer: state.document.viewer,
+      documentProxy: state.document.documentProxy,
+      pagesLoaded: state.document.pagesLoaded,
+    }))
+  )
 
   const [progress, setProgress] = useState({ currentPage: 0, pageCount: 0 })
   const printContainer = useRef<HTMLDivElement>(null)

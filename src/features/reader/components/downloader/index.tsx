@@ -1,6 +1,7 @@
 'use client'
 
 import { saveAs } from 'file-saver'
+import { useShallow } from 'zustand/react/shallow'
 
 import Icon from '@components/Icon'
 import type { PDFDocumentProxy } from '@lib/pdfjs'
@@ -31,8 +32,12 @@ const downloadPdf = async (documentProxy: PDFDocumentProxy, pdfUrl: string) => {
 }
 
 const DownloadFile = ({ className }: { className?: string }) => {
-  const documentProxy = useReaderStore((state) => state.document.documentProxy)
-  const url = useReaderStore((state) => state.metadata.url)
+  const { documentProxy, url } = useReaderStore(
+    useShallow((state) => ({
+      documentProxy: state.document.documentProxy,
+      url: state.metadata.url,
+    }))
+  )
 
   return (
     <ReaderButton

@@ -2,6 +2,7 @@
 
 import { ConfigProvider, Input } from 'antd'
 import { useEffect, useReducer, useRef, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import Icon from '@components/Icon'
 import type { PDFViewer } from '@lib/pdfjs'
@@ -20,11 +21,15 @@ const DEFAULT_SCALE_DELTA = 1.1
 const pdfViewer = () => useReaderStore.getState().document.viewer as PDFViewer
 
 const Toolbar = ({ viewer }: { viewer: PDFViewer }) => {
-  const eventBus = useReaderStore((state) => state.document.eventBus)
-  const currentPageNumber = useReaderStore((state) => state.ui.currentPageNumber)
-  const changeCurrentPageNumber = useReaderStore((state) => state.changeCurrentPageNumber)
-  const scrollToRelatedPapers = useReaderStore((state) => state.scrollToRelatedPapers)
-  const unsetRelatedPapers = useReaderStore((state) => state.unsetRelatedPapers)
+  const { eventBus, currentPageNumber, changeCurrentPageNumber, scrollToRelatedPapers, unsetRelatedPapers } = useReaderStore(
+    useShallow((state) => ({
+      eventBus: state.document.eventBus,
+      currentPageNumber: state.ui.currentPageNumber,
+      changeCurrentPageNumber: state.changeCurrentPageNumber,
+      scrollToRelatedPapers: state.scrollToRelatedPapers,
+      unsetRelatedPapers: state.unsetRelatedPapers,
+    }))
+  )
 
   const [readPosition, setReadPosition] = useState(0)
   const [relatedPapersClicked, setRelatedPapersClicked] = useState<boolean | null>(null)

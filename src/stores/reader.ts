@@ -117,7 +117,7 @@ export const useReaderStore = create<ReaderState>()((set) => ({
 
   unsetRelatedPapers: () => {
     if (window.location.hash === RELATED_PAPERS_HASH)
-      window.history.pushState('', document.title, window.location.pathname)
+      window.history.pushState(null, '', window.location.pathname + window.location.search)
     set(({ ui }) => ({ ui: { ...ui, isRelatedPapersScrolled: false } }))
   },
 

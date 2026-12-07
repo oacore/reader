@@ -94,6 +94,7 @@ const Viewer = ({ documentProxy, members }: ViewerProps) => {
       eventBus.off('pagesinit', onPagesInit)
       eventBus.off('pagesloaded', onPagesLoaded)
       window.removeEventListener('resize', handleResizeEvent)
+      viewer?.setDocument(null)
     }
   }, [documentProxy])
 
@@ -138,7 +139,7 @@ const Viewer = ({ documentProxy, members }: ViewerProps) => {
           </div>
         ))}
       <div ref={viewerNode} className="pdfViewer" />
-      {metadataContainerWidth && <Recommender containerWidth={metadataContainerWidth} />}
+      {toolbarEnabled && metadataContainerWidth && <Recommender containerWidth={metadataContainerWidth} />}
       {toolbarEnabled && pdfViewer && <Toolbar viewer={pdfViewer} />}
     </div>
   )

@@ -2,6 +2,7 @@
 
 import { ConfigProvider } from 'antd'
 import classNames from 'classnames'
+import { useShallow } from 'zustand/react/shallow'
 
 import Icon from '@components/Icon'
 import { useReaderStore } from '@stores/reader'
@@ -17,11 +18,15 @@ import styles from './styles.module.css'
 const activeStyle = { color: 'var(--primary)' }
 
 const Header = () => {
-  const metadataId = useReaderStore((state) => state.metadata.id)
-  const isOutlineSidebarVisible = useReaderStore((state) => state.ui.isOutlineSidebarVisible)
-  const isThumbnailSidebarVisible = useReaderStore((state) => state.ui.isThumbnailSidebarVisible)
-  const toggleOutlineSidebar = useReaderStore((state) => state.toggleOutlineSidebar)
-  const toggleThumbnailsSidebar = useReaderStore((state) => state.toggleThumbnailsSidebar)
+  const { metadataId, isOutlineSidebarVisible, isThumbnailSidebarVisible, toggleOutlineSidebar, toggleThumbnailsSidebar } = useReaderStore(
+    useShallow((state) => ({
+      metadataId: state.metadata.id,
+      isOutlineSidebarVisible: state.ui.isOutlineSidebarVisible,
+      isThumbnailSidebarVisible: state.ui.isThumbnailSidebarVisible,
+      toggleOutlineSidebar: state.toggleOutlineSidebar,
+      toggleThumbnailsSidebar: state.toggleThumbnailsSidebar,
+    }))
+  )
 
   const handleRedirection = () => {
     const coreHostname = 'core.ac.uk'

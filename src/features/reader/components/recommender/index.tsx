@@ -1,6 +1,7 @@
 'use client'
 
 import { memo, useEffect, useRef, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { fetchRecommendations, type RecommendedDocument } from '@services/recommender'
 import { useReaderStore } from '@stores/reader'
@@ -11,8 +12,12 @@ import styles from './styles.module.css'
 const Recommender = memo(({ containerWidth }: { containerWidth: number }) => {
   const [isVisible, setIsVisible] = useState(false)
   const [data, setData] = useState<RecommendedDocument[] | null>(null)
-  const metadata = useReaderStore((state) => state.metadata)
-  const isRelatedPapersScrolled = useReaderStore((state) => state.ui.isRelatedPapersScrolled)
+  const { metadata, isRelatedPapersScrolled } = useReaderStore(
+    useShallow((state) => ({
+      metadata: state.metadata,
+      isRelatedPapersScrolled: state.ui.isRelatedPapersScrolled,
+    }))
+  )
   const recommenderRef = useRef<HTMLDivElement>(null)
 
   // Load related papers when this component intersects the viewport

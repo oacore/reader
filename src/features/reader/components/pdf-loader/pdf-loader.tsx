@@ -3,7 +3,7 @@
 import { captureException, withScope } from '@sentry/nextjs'
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { loadPdfjs, pdfjsAssetsUrl, type PDFDocumentProxy } from '@lib/pdfjs'
+import { loadPdfjs, pdfjsAssetsUrl, type PDFDocumentProxy, type Pdfjs } from '@lib/pdfjs'
 import { useReaderStore } from '@stores/reader'
 import { logTiming } from '@utils/analytics'
 
@@ -27,6 +27,9 @@ const PdfLoader = ({ url, id, children }: PdfLoaderProps) => {
 
   // Load document on mount
   useEffect(() => {
+    let cancelled = false
+    let loadingTask: ReturnType<Pdfjs['getDocument']> | null = null
+
     const loadPDFDocument = async () => {
       try {
         // it's forbidden to load http content over https, the browser would block it
@@ -37,13 +40,16 @@ const PdfLoader = ({ url, id, children }: PdfLoaderProps) => {
           const startTime = Date.now()
           const { pdfjs, viewer } = await loadPdfjs()
           const assets = pdfjsAssetsUrl(pdfjs.version)
-          const document = await pdfjs.getDocument({
+          if (cancelled) return
+          loadingTask = pdfjs.getDocument({
             url,
             cMapUrl: `${assets}/cmaps/`,
             cMapPacked: true,
             standardFontDataUrl: `${assets}/standard_fonts/`,
             wasmUrl: `${assets}/wasm/`,
-          }).promise
+          })
+          const document = await loadingTask.promise
+          if (cancelled) return
 
           document.getDownloadInfo().then(() => {
             logTiming({
@@ -60,6 +66,7 @@ const PdfLoader = ({ url, id, children }: PdfLoaderProps) => {
           setDocumentProxy(document)
         }
       } catch (e) {
+        if (cancelled) return
         console.error(`Unable to load PDF document. Redirecting to default browser view. Error: ${e}`)
 
         // Probably CORS issue. Don't report it.
@@ -73,10 +80,15 @@ const PdfLoader = ({ url, id, children }: PdfLoaderProps) => {
 
         redirect(url)
       } finally {
-        setIsLoading(false)
+        if (!cancelled) setIsLoading(false)
       }
     }
     loadPDFDocument()
+
+    return () => {
+      cancelled = true
+      loadingTask?.destroy()
+    }
     // Loads once per page, as before
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

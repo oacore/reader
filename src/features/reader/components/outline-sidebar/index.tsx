@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useReaderStore } from '@stores/reader'
 
@@ -8,10 +9,14 @@ import OutlineGroup, { type OutlineNode } from './outline-renderer'
 import styles from './styles.module.css'
 
 const OutlineSidebar = () => {
-  const documentProxy = useReaderStore((state) => state.document.documentProxy)
-  const linkService = useReaderStore((state) => state.document.linkService)
-  const isVisible = useReaderStore((state) => state.ui.isOutlineSidebarVisible)
-  const scrollToRelatedPapers = useReaderStore((state) => state.scrollToRelatedPapers)
+  const { documentProxy, linkService, isVisible, scrollToRelatedPapers } = useReaderStore(
+    useShallow((state) => ({
+      documentProxy: state.document.documentProxy,
+      linkService: state.document.linkService,
+      isVisible: state.ui.isOutlineSidebarVisible,
+      scrollToRelatedPapers: state.scrollToRelatedPapers,
+    }))
+  )
 
   const [outline, setOutline] = useState<OutlineNode[] | null>(null)
   const [isOutlineLoading, setIsOutlineLoading] = useState(true)
