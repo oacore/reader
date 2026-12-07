@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="en">
-    <body>
+    <body suppressHydrationWarning>
       <AppProviders>{children}</AppProviders>
     </body>
   </html>
