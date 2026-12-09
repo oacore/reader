@@ -19,17 +19,3 @@ spec:
         - path:
             type: PathPrefix
             value: /reader
-
-    - backendRefs:
-        - name: core-frontend-reader
-          port: 80
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-      matches:
-        - path:
-            type: PathPrefix
-            value: /static/reader
